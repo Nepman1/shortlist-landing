@@ -1400,7 +1400,7 @@ gh pr create --base main
   var html = '';
   slides.forEach(function (s, i) {
     var f = document.createElement('div'); f.className = 'foot';
-    f.innerHTML = '<span>Шорт-лист · учебный проект курса интернет-маркетинга · ' + (s.dataset.ch || '') + '</span><span>' + (i + 1) + ' / ' + slides.length + '</span>';
+    f.innerHTML = '<span>' + (document.body.dataset.foot || 'Шорт-лист · учебный проект курса интернет-маркетинга · ' + (s.dataset.ch || '')) + '</span><span>' + (i + 1) + ' / ' + slides.length + '</span>';
     s.appendChild(f);
     var t = s.dataset.title || (s.querySelector('h1, h2') || {}).textContent || ('Слайд ' + (i + 1));
     html += '<li><a href="#' + (i + 1) + '" data-i="' + i + '"' + (s.classList.contains('chapter') ? ' class="ch"' : '') + '><span>' + (i + 1) + '</span>' + t + '</a></li>';
